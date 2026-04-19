@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Water Quality Analyzer</title>
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    background: #eef2f7;
+}
+
+.container {
+    background: white;
+    padding: 20px;
+    width: 350px;
+    margin: auto;
+    margin-top: 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+input, button {
+    padding: 10px;
+    margin: 10px;
+    width: 80%;
+}
+
+button {
+    background: #007BFF;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+#result {
+    margin-top: 15px;
+    text-align: left;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>💧 Water Quality Analyzer</h2>
+
+<p style="font-size:14px;">
+Use pH strips or water testing kits to measure values.
+</p>
+
+<input type="number" id="ph" placeholder="Enter pH (optional)">
+<input type="number" id="tds" placeholder="Enter TDS (ppm)">
+
+<br>
+<button onclick="analyze()">Analyze Water</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+function analyze() {
+
+let ph = document.getElementById("ph").value;
+let tds = document.getElementById("tds").value;
+let r = document.getElementById("result");
+
+let result = "";
+
+if(ph === "") {
+    result += "<b>pH:</b> Not provided<br>";
+} else {
+    ph = parseFloat(ph);
+
+    if(ph < 6.5)
+        result += "⚠️ Water is Acidic<br>";
+    else if(ph > 8.5)
+        result += "⚠️ Water is Alkaline<br>";
+    else
+        result += "✅ pH is safe<br>";
+}
+
+if(tds === "") {
+    result += "<b>TDS:</b> Not provided<br>";
+} else {
+    tds = parseFloat(tds);
+
+    if(tds < 300)
+        result += "✅ Excellent drinking water<br>";
+    else if(tds < 600)
+        result += "👍 Good water<br>";
+    else if(tds < 1000)
+        result += "⚠️ Use filtration (RO)<br>";
+    else
+        result += "❌ Not safe for drinking<br>";
+}
+
+result += "<br><b>Recommendation:</b><br>";
+
+if((tds > 600) || (ph !== "" && (ph < 6.5 || ph > 8.5)))
+    result += "👉 Use RO or proper filtration<br>";
+else
+    result += "👉 Water is generally safe<br>";
+
+r.innerHTML = result;
+
+}
+
+</script>
+
+</body>
+</html>
